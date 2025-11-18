@@ -1,0 +1,8 @@
+saved_models
+__pycache__
+env_setup_done
+wandb
+*fold*.yml
+*.pth
+*.pkl
+

@@ -1,0 +1,118 @@
+project_root: /root/affectembed
+project_name: affectembed_paper
+log_wandb: true
+training:
+    grad_reversal_warmup: 1500
+    grad_reversal_max_weight: 15
+    grad_reversal_ramp_epochs: 100
+    epochs: 2500
+    warmup_epochs: 50
+    lr_schedule_k: 0.97
+    learning_rate: 1e-4
+    device: cuda
+    dataset: caves
+    batch_size: 1024
+    data_split:
+        - 1.0 
+        - 0.0
+    model_dir: /root/affectembed/saved_models
+    save_freq: 50
+video:
+    size: 112
+    frames: 16
+    temporal_stride: 16
+    spatial_stride: 16
+    masking_pct: 0.2
+audio:
+    size: 112
+model:
+    backbone: resnet
+    embed_dim: 768
+    use_grad_reversal: true
+    modalities:
+        - video
+        - audio
+datasets:
+    ravdess:
+        root: /root/datasets/ravdess
+        full_filepath_in_manifest: true
+        manifest: ravdess.csv
+        vis_manifest: ravdess.csv
+        video_dir: null
+        audio_dir: null
+        labels_file: null
+        audio_sr: 48000
+        audio_n_mels: 128
+        audio_hoplen_ms: 10
+        audio_window_sz_ms: 21
+        num_speakers: 24
+        label_mapping:
+            0: neutral
+            1: calm
+            2: happy
+            3: sad
+            4: angry
+            5: fearful
+            6: disgust
+            7: surprised
+    cremad:
+        root: /root/datasets/CREMA-D/VideoFlash
+        full_filepath_in_manifest: true
+        manifest: cremad.csv
+        vis_manifest: cremad.csv
+        video_dir: null
+        audio_dir: null
+        labels_file: null
+        audio_sr: 44100
+        audio_n_mels: 128
+        audio_hoplen_ms: 10
+        audio_window_sz_ms: 21
+        num_speakers: 91
+        label_mapping:
+            0: angry
+            1: disgust
+            2: fear
+            3: happy
+            4: neutral
+            5: sad
+    enterface:
+        root: "/root/datasets/enterface database"
+        full_filepath_in_manifest: true
+        manifest: enterface_37_train_speakers.csv
+        vis_manifest: enterface_37_train_speakers.csv
+        video_dir: null
+        audio_dir: null
+        labels_file: null
+        audio_sr: 48000
+        audio_n_mels: 128
+        audio_hoplen_ms: 10
+        audio_window_sz_ms: 21
+        num_speakers: 37
+        label_mapping:
+            0: anger
+            1: sadness
+            2: disgust
+            3: surprise
+            4: happiness
+            5: fear
+    caves:
+        root: "/root/datasets/caves"
+        full_filepath_in_manifest: true
+        manifest: caves.csv
+        vis_manifest: caves.csv
+        video_dir: null
+        audio_dir: null
+        labels_file: null
+        audio_sr: 48000
+        audio_n_mels: 128
+        audio_hoplen_ms: 10
+        audio_window_sz_ms: 21
+        num_speakers: 8
+        label_mapping:
+            0: angry
+            1: disgust
+            2: fear
+            3: happy
+            4: neutral
+            5: sad
+            6: surprise

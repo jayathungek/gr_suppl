@@ -1,0 +1,10 @@
+FROM algebr/openface:latest
+
+# install ssh & tmux
+RUN apt update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y \
+    && DEBIAN_FRONTEND=noninteractive apt install ssh -y \
+    && DEBIAN_FRONTEND=noninteractive apt install tmux -y
+
+
+RUN apt-get install -y vim feh locales && locale-gen en_US.UTF-8 && update-locale LANG=en_US.UTF-8 && export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8

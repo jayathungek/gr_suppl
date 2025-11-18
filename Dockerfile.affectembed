@@ -1,0 +1,18 @@
+FROM nvidia/cuda:11.8.0-cudnn8-devel-ubuntu22.04
+
+# install ssh & tmux
+RUN apt update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install keyboard-configuration -y \
+    && DEBIAN_FRONTEND=noninteractive apt install ssh -y \
+    && DEBIAN_FRONTEND=noninteractive apt install tmux -y
+
+# install git
+RUN apt install git -y
+
+# install miniconda
+RUN wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh \
+    && chmod +x ./Miniconda3-py39_4.12.0-Linux-x86_64.sh \
+    && ./Miniconda3-py39_4.12.0-Linux-x86_64.sh -b -p /root/miniconda
+RUN eval "$(/root/miniconda/bin/conda shell.bash hook)" && conda init
+
+RUN apt-get install -y ffmpeg vim feh
